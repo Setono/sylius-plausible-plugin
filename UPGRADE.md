@@ -6,6 +6,11 @@ current script format.
 
 Nothing is migrated automatically. Work through the steps below.
 
+## Requirements
+
+2.0 no longer supports Symfony 5.4 or 7.x, or Twig 2. If your store still runs on one of them,
+upgrade it first. `composer.json` has the exact constraints.
+
 ## 1. Get a new script from Plausible
 
 1.x used Plausible's legacy script, identified by a URL and a `data-domain` attribute:
@@ -114,8 +119,8 @@ bin/console doctrine:migrations:migrate
 Go to **Marketing > Plausible** in the admin panel and paste the identifier, the full script URL or
 the whole HTML snippet for each channel — all three are accepted and normalized to the identifier.
 
-Until every enabled channel is configured, a notification on the admin dashboard reminds you which
-ones are still missing.
+Until every enabled channel is configured, the admin dashboard shows a notification that links to
+this page, where each channel's status shows whether it still needs a script.
 
 ## Renamed classes
 
@@ -129,5 +134,12 @@ Only relevant if you referenced them directly:
 The `client_side` naming is gone throughout: there is no server side tracking planned, so the
 distinction only added a layer to every name.
 
-`Event\Plausible\Event`, `Events`, `Properties` and `Revenue` are unchanged, so any listener you
-wrote against `Event::class` keeps working.
+## Removed classes
+
+`Serializer\EventSerializer` and `Serializer\EventSerializerInterface` are gone. Events are now
+serialized by Symfony's serializer, using the plugin's mapping in `Resources/config/serialization`.
+If you decorated the event serializer to change what is sent, add or change properties in a
+listener instead (see [Tracking your own events](README.md#tracking-your-own-events)).
+
+`Event\Plausible\Event`, `Events`, `Properties` and `Revenue` keep their 1.x API (`Event` only gains
+`getOrder()` and `setOrder()`), so any listener you wrote against `Event::class` keeps working.

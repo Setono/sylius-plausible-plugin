@@ -20,6 +20,16 @@ This plugin supports Sylius 1.x.
 composer require setono/sylius-plausible-plugin
 ```
 
+Symfony Flex doesn't register Sylius plugins, so add the plugin to `config/bundles.php` yourself:
+
+```php
+# config/bundles.php
+return [
+    // ...
+    Setono\SyliusPlausiblePlugin\SetonoSyliusPlausiblePlugin::class => ['all' => true],
+];
+```
+
 ### Step 2: Register the tag bag bundle
 
 The plugin outputs its JavaScript through [setono/tag-bag-bundle](https://github.com/Setono/tag-bag-bundle).
